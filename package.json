@@ -1,0 +1,14 @@
+{
+  "name": "pulsegrid-ops-fsd",
+  "version": "0.1.0",
+  "description": "Full-stack service health and incident command platform",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "author": "shiva-pvt <gnanashiva9@gmail.com>",
+  "license": "MIT"
+}
