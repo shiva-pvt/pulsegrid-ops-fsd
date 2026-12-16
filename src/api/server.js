@@ -1,7 +1,17 @@
+import fs from 'node:fs';
 import http from 'node:http';
+import nodePath from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ForbiddenError, PERMISSIONS, requirePermission } from '../auth/rbac.js';
 import { AuthError } from '../auth/token.js';
 import { EventBus } from '../events/event-bus.js';
+
+const WEB_DIR = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '../web');
+const STATIC_FILES = new Map([
+  ['/', { file: 'index.html', type: 'text/html; charset=utf-8' }],
+  ['/app.js', { file: 'app.js', type: 'application/javascript; charset=utf-8' }],
+  ['/styles.css', { file: 'styles.css', type: 'text/css; charset=utf-8' }]
+]);
 
 function sendJson(res, statusCode, payload) {
   const body = JSON.stringify(payload);
@@ -63,6 +73,16 @@ export function createApiServer({ store, authService, eventBus = new EventBus() 
     const path = url.pathname;
 
     try {
+      if (method === 'GET' && STATIC_FILES.has(path)) {
+        const asset = STATIC_FILES.get(path);
+        const content = fs.readFileSync(nodePath.join(WEB_DIR, asset.file));
+        res.writeHead(200, {
+          'Content-Type': asset.type,
+          'Content-Length': content.length
+        });
+        return res.end(content);
+      }
+
       if (method === 'GET' && path === '/health') {
         return sendJson(res, 200, { ok: true });
       }

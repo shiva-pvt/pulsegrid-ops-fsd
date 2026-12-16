@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PulseGrid Ops — Incident &amp; Service Command</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="sse-dot" title="SSE stream disconnected"></span>
+        <h1>PulseGrid Ops</h1>
+      </div>
+      <div id="user-bar" class="user-bar hidden">
+        <span id="user-label"></span>
+        <button id="logout-btn" class="btn secondary">Sign out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="auth-panel" class="card auth-card">
+        <h2>Operator Sign In</h2>
+        <form id="login-form" class="stack">
+          <label>
+            Email
+            <input type="email" id="login-email" required placeholder="operator@pulsegrid.dev" />
+          </label>
+          <label>
+            Password
+            <input type="password" id="login-password" required placeholder="••••••••" />
+          </label>
+          <button type="submit" class="btn primary">Sign In</button>
+          <p id="login-error" class="error hidden"></p>
+        </form>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="grid">
+          <section class="card">
+            <div class="card-header">
+              <h2>Services</h2>
+              <button id="refresh-services" class="btn secondary">Refresh</button>
+            </div>
+            <form id="service-form" class="inline-form">
+              <input type="text" id="svc-slug" placeholder="slug" required />
+              <input type="text" id="svc-name" placeholder="Service Name" required />
+              <input type="text" id="svc-team" placeholder="Owner Team" required />
+              <button type="submit" class="btn primary">Add</button>
+            </form>
+            <div id="services-list" class="list"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2>Incidents</h2>
+              <select id="incident-filter">
+                <option value="">All statuses</option>
+                <option value="open">Open</option>
+                <option value="acknowledged">Acknowledged</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+            <form id="incident-form" class="inline-form">
+              <select id="inc-service" required></select>
+              <input type="text" id="inc-title" placeholder="Incident title" required />
+              <select id="inc-severity">
+                <option value="sev1">SEV-1</option>
+                <option value="sev2" selected>SEV-2</option>
+                <option value="sev3">SEV-3</option>
+              </select>
+              <button type="submit" class="btn primary">Report</button>
+            </form>
+            <div id="incidents-list" class="list"></div>
+          </section>
+        </div>
+
+        <section id="timeline-panel" class="card hidden">
+          <div class="card-header">
+            <h2 id="timeline-title">Incident Timeline</h2>
+            <button id="close-timeline" class="btn secondary">Close</button>
+          </div>
+          <ul id="timeline-list" class="timeline"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

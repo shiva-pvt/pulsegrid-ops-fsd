@@ -68,6 +68,15 @@ test('API health, login, RBAC, services, incidents, and SSE stream', async (t) =
   assert.equal(healthRes.status, 200);
   assert.deepEqual(await healthRes.json(), { ok: true });
 
+  const spaRes = await fetch(`${ctx.baseUrl}/`);
+  assert.equal(spaRes.status, 200);
+  assert.match(spaRes.headers.get('content-type') ?? '', /text\/html/);
+  assert.match(await spaRes.text(), /PulseGrid Ops/);
+
+  const appJsRes = await fetch(`${ctx.baseUrl}/app.js`);
+  assert.equal(appJsRes.status, 200);
+  assert.match(appJsRes.headers.get('content-type') ?? '', /application\/javascript/);
+
   const adminToken = await login(ctx.baseUrl, 'admin@pulsegrid.dev', 'admin-password-123');
   const opsToken = await login(ctx.baseUrl, 'operator@pulsegrid.dev', 'ops-password-123');
   const viewerToken = await login(ctx.baseUrl, 'viewer@pulsegrid.dev', 'viewer-password-123');
