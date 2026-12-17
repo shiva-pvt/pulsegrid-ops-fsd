@@ -1,0 +1,66 @@
+openapi: 3.1.0
+info:
+  title: PulseGrid Ops API
+  version: 0.1.0
+  description: Full-stack service health and incident command platform
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /api/auth/login:
+    post:
+      summary: Authenticate user and issue bearer JWT
+      responses:
+        '200':
+          description: Authenticated
+        '401':
+          description: Invalid credentials
+  /api/services:
+    get:
+      summary: List monitored services
+      responses:
+        '200':
+          description: Service list
+    post:
+      summary: Register a new service (admin)
+      responses:
+        '201':
+          description: Created
+  /api/services/{id}/status:
+    patch:
+      summary: Update service operational status
+      responses:
+        '200':
+          description: Updated
+  /api/incidents:
+    get:
+      summary: List incidents
+      responses:
+        '200':
+          description: Incident list
+    post:
+      summary: Create incident
+      responses:
+        '201':
+          description: Created
+  /api/incidents/{id}/transition:
+    post:
+      summary: Transition incident status
+      responses:
+        '200':
+          description: Transitioned
+  /api/incidents/{id}/timeline:
+    get:
+      summary: Get incident audit timeline
+      responses:
+        '200':
+          description: Timeline events
+  /api/events:
+    get:
+      summary: Subscribe to Server-Sent Events stream
+      responses:
+        '200':
+          description: text/event-stream
