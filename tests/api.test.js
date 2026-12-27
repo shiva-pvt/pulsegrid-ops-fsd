@@ -105,6 +105,12 @@ test('API health, login, RBAC, services, incidents, and SSE stream', async (t) =
   const { service } = await createServiceRes.json();
   assert.equal(service.slug, 'checkout-api');
 
+  const getServiceRes = await fetch(`${ctx.baseUrl}/api/services/${service.id}`, {
+    headers: { Authorization: `Bearer ${viewerToken}` }
+  });
+  assert.equal(getServiceRes.status, 200);
+  assert.equal((await getServiceRes.json()).service.slug, 'checkout-api');
+
   // Subscribe to SSE before creating an incident
   const sseController = new AbortController();
   const sseRes = await fetch(`${ctx.baseUrl}/api/events?token=${encodeURIComponent(viewerToken)}`, {

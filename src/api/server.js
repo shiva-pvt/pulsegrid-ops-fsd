@@ -109,6 +109,17 @@ export function createApiServer({ store, authService, eventBus = new EventBus() 
         return sendJson(res, 200, { services: store.listServices({ status }) });
       }
 
+      const serviceDetailMatch = path.match(/^\/api\/services\/(\d+)$/);
+      if (method === 'GET' && serviceDetailMatch) {
+        requirePermission(user, PERMISSIONS.SERVICES_READ);
+        const serviceId = parsePositiveId(serviceDetailMatch[1]);
+        const service = store.listServices().find((s) => s.id === serviceId);
+        if (!service) {
+          return sendJson(res, 404, { error: `Service ${serviceId} not found` });
+        }
+        return sendJson(res, 200, { service });
+      }
+
       if (method === 'POST' && path === '/api/services') {
         requirePermission(user, PERMISSIONS.SERVICES_CREATE);
         const { slug, name, ownerTeam, tier, status } = await readJsonBody(req);
