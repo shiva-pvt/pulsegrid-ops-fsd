@@ -63,6 +63,16 @@ export class OpsStore {
     return stmt.get(id) ?? null;
   }
 
+  getServiceById(id) {
+    return this.db
+      .prepare(
+        `SELECT id, slug, name, owner_team, tier, status, created_at, updated_at
+         FROM services
+         WHERE id = ?`
+      )
+      .get(id) ?? null;
+  }
+
   createService({ slug, name, ownerTeam, tier = 'tier-2', status = 'operational' }) {
     const stmt = this.db.prepare(
       `INSERT INTO services (slug, name, owner_team, tier, status)
